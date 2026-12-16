@@ -260,7 +260,11 @@ function gaEv(n,p){try{gtag('event',n,p||{})}catch(e){}}</script>
       {t:'Loft 1 rec · 50 a 60 m²',   rec:[1], d:9030000,  h:9640000},
       {t:'2 rec · 75 a 86 m²',        rec:[2], d:10660000, h:12175000},
       {t:'2 rec · 114 m²',            rec:[2], d:12750000, h:13980000},
-      {t:'2 rec · 120 m²',            rec:[2], d:15210000, h:17220000}]}
+      {t:'2 rec · 120 m²',            rec:[2], d:15210000, h:17220000}]},
+    WIDE:   {zona:'Valle Poniente', acc:'#005C6F', entrega:'2029 a 2030', precios:'15 de diciembre de 2026', tipos:[ /* cotizador 261215, solo Torre A */
+      {t:'2 rec · 123 m²',            rec:[2],   d:10830000, h:11340000},
+      {t:'2 rec + estudio · 137 m²',  rec:[2],   d:12280000, h:12790000},
+      {t:'2 o 3 rec · 152 a 174 m²',  rec:[2,3], d:12460000, h:15080000}]}
   };
 
   /* Preguntas (fuente: Notion > Mensajes, FI01 P1 a P5) */
@@ -378,7 +382,9 @@ function gaEv(n,p){try{gtag('event',n,p||{})}catch(e){}}</script>
           $('r-matches').appendChild(d);
         });
         $('r-fine').hidden=false;
-        $('r-fine').textContent='Precios de lista al '+PRECIOS_AL+', sujetos a cambio y a disponibilidad. Hay esquemas de pago a la medida.';
+        var otras=ms.filter(function(m){return m.p.precios}).map(function(m){return m.name+' al '+m.p.precios});
+        var base=ms.some(function(m){return !m.p.precios});
+        $('r-fine').textContent='Precios de lista al '+(base?PRECIOS_AL+(otras.length?' ('+otras.join(', ')+')':''):otras.join(', '))+', sujetos a cambio y a disponibilidad. Hay esquemas de pago a la medida.';
       } else {
         $('t-res').innerHTML='Con esa combinación <em>no hay match exacto</em><span class="dot">.</span>';
         $('r-lede').textContent='Con ese número de recámaras no hay nada disponible en tu rango. Moviendo una variable sí hay opciones: te las explico en una llamada corta.';
